@@ -28,7 +28,7 @@ Tools and frameworks developed in our lab:
 | [METACONE](https://github.com/SysBioengLab/METACONE) | MATLAB | Scalable framework for exploring the conversions cone of metabolic networks | [Altamirano et al., 2026](https://doi.org/10.1016/j.compbiolchem.2025.108607) |
 | [LooplessFluxSampler](https://github.com/SysBioengLab/looplessfluxsampler) | MATLAB | Efficient sampling of the loopless flux solution space of metabolic models | [Saa et al., 2024](https://doi.org/10.1186/s12859-023-05616-2) |
 | [GRASP](https://github.com/biosustain/grasp) | MATLAB | Platform for building thermodynamically consistent kinetic models of metabolism | [Matos et al., 2022](https://doi.org/10.1093/bioadv/vbac066) |
-| [DFVB](https://github.com/SysBioengLab/DFVB) | MATLAB | Dynamic balance of sparse flux vectors for efficient simulation of culture dynamics and network reduction | Tapia et al., 2026 |
+| [DFVB](https://github.com/SysBioengLab/DFVB) | MATLAB | Dynamic balance of sparse flux vectors for efficient simulation of culture dynamics and network reduction | [Tapia et al., 2027](https://doi.org/10.1016/j.compbiolchem.2026.109522) |
 | [BcarGRASP](https://github.com/SysBioengLab/BcarGRASP) | MATLAB | BcarGRASP is set of kinetic models of beta-carotene production in recombinant Saccharomyces cerevisiae strains | [Elizondo & Saa, 2025](https://doi.org/10.1021/acssynbio.5c00256) |
 
 Browse all repositories at [github.com/sysbioenglab](https://github.com/sysbioenglab/).
