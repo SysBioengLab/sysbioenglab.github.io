@@ -624,7 +624,7 @@
 <script>
 /* ══ DATA ══════════════════════════════════════════════════════════════ */
 const NEWS = [
-  {date:"2026", txt:"Our MSc students Andrea Lago and Gabriel Miranda took part in the <strong>IEEE-ACCA 2026 Automatic Control Congress</strong>, held in December at Universidad del Bío-Bío in Concepción, Chile. Great work!"},
+  {date:"2026", txt:"Our MSc students Andrea Lago and Gabriel Miranda took part in the <strong>IEEE ICA-ACCA 2026 Automatic Control Congress</strong>, held in December at Universidad del Bío-Bío in Concepción, Chile. Great work!", img:"images/carousel/ieee-acca-2026-web.jpg", imgFit:"cover", imgPos:"center 35%"},
   {date:"2026", txt:"<strong>New paper</strong> — a novel computational framework for the systematic transfer of bioprocess models across scales published in <em>Journal of Food Engineering</em>.", img:"images/carousel/model-transfer-web.jpg", imgFit:"contain", imgBg:"#ffffff"},
   {date:"2026", txt:"<strong>New paper</strong> — a new kinetic model of <em>L. brevis</em> growth during malolactic fermentation published in <em>Food Bioscience</em>. Congrats Ignacio!", img:"images/carousel/bioscience-web.jpg", imgFit:"contain", imgBg:"#ffffff"},
   {date:"2026", txt:"<strong>New paper</strong> — a novel computational framework for building detailed kinetic models with limited data demonstrated for β-ionone production in yeast published in <em>Bioprocess and Biosystems Engineering</em>. Kudos Alejandro!", img:"images/carousel/beta-ionone-web.jpg", imgFit:"contain", imgBg:"#ffffff"},
@@ -774,7 +774,7 @@ buildYears();renderPubs(2026);
 
 /* Carousel — selected Recent News items (newest first) */
 const carNews = [
-  NEWS.find(n => n.txt.includes('IEEE-ACCA 2026')),
+  NEWS.find(n => n.txt.includes('ICA-ACCA 2026')),
   NEWS.find(n => n.txt.includes('across')),
   NEWS.find(n => n.txt.includes('brevis')),
   NEWS.find(n => n.txt.includes('β-ionone')),
@@ -786,7 +786,7 @@ const carNews = [
 document.getElementById('car-track').innerHTML = carNews.map((n,i)=>{
   const hasImg = !!n.img;
   const imgStyle = hasImg
-    ? `background-image:url('${n.img}');background-size:${n.imgFit||'cover'};background-position:center;background-repeat:no-repeat;background-color:${n.imgBg||'#33424f'};`
+    ? `background-image:url('${n.img}');background-size:${n.imgFit||'cover'};background-position:${n.imgPos||'center'};background-repeat:no-repeat;background-color:${n.imgBg||'#33424f'};`
     : '';
   return `<div class="slide${i===0?' on':''}">
      <div class="slide-img v${(i%5)+1}"${hasImg?` style="${imgStyle}"`:''}></div>
