@@ -318,7 +318,7 @@
 <!-- ══ CAROUSEL HERO ════════════════════════════════════════════════════ -->
 <section id="hero">
   <div class="carousel">
-    <div class="car-track" id="car-track"><!-- slides generated from the last 4 Recent News items --></div>
+    <div class="car-track" id="car-track"><!-- slides generated from selected Recent News items (see carNews) --></div>
     <button class="car-btn car-prev" onclick="carGo(-1)" aria-label="Previous">‹</button>
     <button class="car-btn car-next" onclick="carGo(1)" aria-label="Next">›</button>
     <div class="car-dots" id="car-dots"></div>
@@ -624,6 +624,7 @@
 <script>
 /* ══ DATA ══════════════════════════════════════════════════════════════ */
 const NEWS = [
+  {date:"2026", txt:"Our MSc students Andrea Lago and Gabriel Miranda took part in the <strong>IEEE-ACCA 2026 Automatic Control Congress</strong>, held in December at Universidad del Bío-Bío in Concepción, Chile. Great work!"},
   {date:"2026", txt:"<strong>New paper</strong> — a novel computational framework for the systematic transfer of bioprocess models across scales published in <em>Journal of Food Engineering</em>.", img:"images/carousel/model-transfer-web.jpg", imgFit:"contain", imgBg:"#ffffff"},
   {date:"2026", txt:"<strong>New paper</strong> — a new kinetic model of <em>L. brevis</em> growth during malolactic fermentation published in <em>Food Bioscience</em>. Congrats Ignacio!", img:"images/carousel/bioscience-web.jpg", imgFit:"contain", imgBg:"#ffffff"},
   {date:"2026", txt:"<strong>New paper</strong> — a novel computational framework for building detailed kinetic models with limited data demonstrated for β-ionone production in yeast published in <em>Bioprocess and Biosystems Engineering</em>. Kudos Alejandro!", img:"images/carousel/beta-ionone-web.jpg", imgFit:"contain", imgBg:"#ffffff"},
@@ -771,8 +772,9 @@ function switchTab(name,btn){
 }
 buildYears();renderPubs(2026);
 
-/* Carousel — populated from the last 4 Recent News items */
+/* Carousel — selected Recent News items (newest first) */
 const carNews = [
+  NEWS.find(n => n.txt.includes('IEEE-ACCA 2026')),
   NEWS.find(n => n.txt.includes('across')),
   NEWS.find(n => n.txt.includes('brevis')),
   NEWS.find(n => n.txt.includes('β-ionone')),
@@ -788,7 +790,6 @@ document.getElementById('car-track').innerHTML = carNews.map((n,i)=>{
     : '';
   return `<div class="slide${i===0?' on':''}">
      <div class="slide-img v${(i%5)+1}"${hasImg?` style="${imgStyle}"`:''}></div>
-     ${hasImg?'':`<span class="slide-ph">image placeholder — images/carousel/news-${i+1}.jpg</span>`}
      <div class="slide-cap">
        <span class="tag">Recent News · ${n.date}</span>
        <h3>${n.txt}</h3>
